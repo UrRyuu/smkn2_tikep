@@ -39,3 +39,36 @@ if (detailModal) {
         }
     });
 }
+
+// Tentang Kami Tabs
+const aboutTabButtons = document.querySelectorAll('.about-tab-btn');
+const aboutTabPanels = document.querySelectorAll('.about-tab-panel');
+
+if (aboutTabButtons.length > 0 && aboutTabPanels.length > 0) {
+    const activateAboutTab = (tabName) => {
+        aboutTabButtons.forEach((btn) => {
+            const isActive = btn.dataset.tab === tabName;
+            btn.classList.toggle('bg-[#F59E0B]', isActive);
+            btn.classList.toggle('text-[#1B2B44]', isActive);
+            btn.classList.toggle('bg-[#1B2B44]', !isActive);
+            btn.classList.toggle('text-[#F59E0B]', !isActive);
+            btn.classList.toggle('hover:bg-[#233756]', !isActive);
+        });
+
+        aboutTabPanels.forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+        });
+    };
+
+    aboutTabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            activateAboutTab(btn.dataset.tab);
+        });
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedTab = params.get('tab');
+    if (requestedTab && document.getElementById(`tab-${requestedTab}`)) {
+        activateAboutTab(requestedTab);
+    }
+}
